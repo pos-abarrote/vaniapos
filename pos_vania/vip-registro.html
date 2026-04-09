@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Club VIP — Almacén Vania</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:linear-gradient(160deg,#0a0c10 0%,#1a1200 50%,#0a0c10 100%);
+  min-height:100vh;
+  color:#f0f4f8;
+  display:flex;flex-direction:column;align-items:center;
+  padding:20px 16px 40px;
+}
+.logo{
+  margin-top:24px;margin-bottom:8px;
+  font-family:'Bebas Neue';font-size:36px;
+  color:#f5c518;letter-spacing:3px;
+}
+.subtitulo{
+  font-size:13px;color:rgba(255,255,255,.45);
+  margin-bottom:28px;text-align:center;
+}
+.card{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(245,197,24,.2);
+  border-radius:18px;padding:24px 20px;
+  width:100%;max-width:420px;
+  margin-bottom:14px;
+}
+.beneficio{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07);
+}
+.beneficio:last-child{border-bottom:none;}
+.beneficio-ico{font-size:26px;flex-shrink:0}
+.beneficio-tit{font-size:14px;font-weight:700;color:#f5c518;}
+.beneficio-sub{font-size:11px;color:rgba(255,255,255,.5);margin-top:2px;}
+.titulo-form{
+  font-family:'Bebas Neue';font-size:22px;
+  color:#f5c518;margin-bottom:18px;text-align:center;
+}
+.campo{margin-bottom:14px}
+.campo label{
+  display:block;font-size:10px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.8px;
+  color:rgba(255,255,255,.4);margin-bottom:6px;
+}
+.campo input{
+  width:100%;padding:13px 14px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:10px;color:#fff;font-size:15px;
+  font-family:'DM Sans';transition:.2s;
+  -webkit-appearance:none;
+}
+.campo input:focus{
+  outline:none;
+  border-color:rgba(245,197,24,.5);
+  background:rgba(255,255,255,.1);
+}
+.campo input::placeholder{color:rgba(255,255,255,.25);}
+.btn-reg{
+  width:100%;padding:16px;
+  background:linear-gradient(135deg,#f5c518,#e6a800);
+  color:#000;border:none;border-radius:12px;
+  font-size:15px;font-weight:800;cursor:pointer;
+  font-family:'DM Sans';transition:.2s;
+  letter-spacing:.3px;margin-top:4px;
+}
+.btn-reg:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(245,197,24,.4);}
+.btn-reg:active{transform:translateY(0);}
+.btn-reg:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+.error{
+  background:rgba(248,113,113,.12);
+  border:1px solid rgba(248,113,113,.3);
+  border-radius:8px;padding:10px 12px;
+  font-size:12px;color:#f87171;
+  margin-bottom:12px;display:none;
+}
+/* PANTALLA ÉXITO */
+#pantalla-exito{display:none;width:100%;max-width:420px;}
+.exito-ico{font-size:72px;text-align:center;margin:20px 0 14px;display:block;}
+.exito-tit{
+  font-family:'Bebas Neue';font-size:32px;
+  color:#4ade80;text-align:center;margin-bottom:6px;
+}
+.exito-sub{
+  font-size:14px;color:rgba(255,255,255,.6);
+  text-align:center;margin-bottom:24px;line-height:1.5;
+}
+.codigo-vip{
+  background:linear-gradient(135deg,#1a3a1a,#0d2a0d);
+  border:2px solid #4ade80;
+  border-radius:14px;padding:20px;text-align:center;
+  margin-bottom:20px;
+}
+.codigo-vip .label{
+  font-size:10px;font-weight:700;text-transform:uppercase;
+  letter-spacing:1px;color:rgba(74,222,128,.6);margin-bottom:6px;
+}
+.codigo-vip .codigo{
+  font-family:'Bebas Neue';font-size:42px;
+  color:#4ade80;letter-spacing:4px;
+}
+.instruccion{
+  background:rgba(245,197,24,.08);
+  border:1px solid rgba(245,197,24,.2);
+  border-radius:10px;padding:14px 16px;
+  font-size:12px;color:rgba(255,255,255,.7);
+  line-height:1.7;text-align:center;
+}
+/* PANTALLA YA REGISTRADO */
+#pantalla-conocido{display:none;width:100%;max-width:420px;}
+.conocido-ico{font-size:64px;text-align:center;margin:20px 0 14px;display:block;}
+.conocido-tit{
+  font-family:'Bebas Neue';font-size:28px;
+  color:#f5c518;text-align:center;margin-bottom:6px;
+}
+/* CARGANDO */
+#pantalla-cargando{
+  display:flex;flex-direction:column;align-items:center;
+  padding:40px 20px;
+}
+.spinner{
+  width:40px;height:40px;border-radius:50%;
+  border:3px solid rgba(245,197,24,.2);
+  border-top-color:#f5c518;
+  animation:spin .8s linear infinite;
+  margin-bottom:14px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cargando-txt{font-size:13px;color:rgba(255,255,255,.5);}
+
+/* FOOTER */
+.footer{
+  margin-top:32px;font-size:10px;
+  color:rgba(255,255,255,.2);text-align:center;
+}
+</style>
+</head>
+<body>
+
+<div class="logo">⚡ VANIA</div>
+<div class="subtitulo">Almacén Vania · Cerro Navia</div>
+
+<!-- CARGANDO -->
+<div id="pantalla-cargando">
+  <div class="spinner"></div>
+  <div class="cargando-txt">Conectando...</div>
+</div>
+
+<!-- FORMULARIO REGISTRO -->
+<div id="pantalla-registro" style="display:none;width:100%;max-width:420px;">
+  <div class="card">
+    <div class="beneficio">
+      <span class="beneficio-ico">🎁</span>
+      <div><div class="beneficio-tit">10% de descuento</div><div class="beneficio-sub">En tu primera compra al registrarte hoy</div></div>
+    </div>
+    <div class="beneficio">
+      <span class="beneficio-ico">📱</span>
+      <div><div class="beneficio-tit">Ofertas exclusivas</div><div class="beneficio-sub">Te avisamos por WhatsApp antes que nadie</div></div>
+    </div>
+    <div class="beneficio">
+      <span class="beneficio-ico">⭐</span>
+      <div><div class="beneficio-tit">Beneficios acumulativos</div><div class="beneficio-sub">Mientras más compras, más beneficios obtienes</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="titulo-form">¡Únete al Club VIP Gratis!</div>
+    <div class="campo">
+      <label>Nombre completo *</label>
+      <input type="text" id="reg-nombre" placeholder="Ej: María González" autocomplete="name" maxlength="60">
+    </div>
+    <div class="campo">
+      <label>WhatsApp (sin +56) *</label>
+      <input type="tel" id="reg-wsp" placeholder="9 1234 5678" autocomplete="tel" maxlength="12" inputmode="numeric">
+    </div>
+    <div class="campo">
+      <label>Correo electrónico (opcional)</label>
+      <input type="email" id="reg-email" placeholder="tu@correo.com" autocomplete="email">
+    </div>
+    <div class="error" id="reg-error"></div>
+    <button class="btn-reg" id="btn-registrar" onclick="registrar()">
+      🎁 REGISTRARME Y OBTENER MI 10%
+    </button>
+  </div>
+</div>
+
+<!-- ÉXITO NUEVO CLIENTE -->
+<div id="pantalla-exito">
+  <span class="exito-ico">🎉</span>
+  <div class="exito-tit">¡Bienvenido al Club VIP!</div>
+  <div class="exito-sub" id="exito-nombre-msg">Ya eres parte del Club VIP de Almacén Vania</div>
+
+  <div class="codigo-vip">
+    <div class="label">Tu código VIP</div>
+    <div class="codigo" id="exito-codigo">VIP0000</div>
+  </div>
+
+  <div class="instruccion">
+    📢 <strong>Muestra este código al cajero</strong><br>
+    Se aplicará el <strong>10% de descuento</strong> en tu compra de hoy.<br><br>
+    <span style="color:rgba(255,255,255,.4);font-size:11px">Válido para compras mayores a $5.000</span>
+  </div>
+</div>
+
+<!-- YA REGISTRADO -->
+<div id="pantalla-conocido">
+  <span class="conocido-ico">⭐</span>
+  <div style="background:rgba(255,255,255,.05);border:1px solid rgba(245,197,24,.2);border-radius:18px;padding:24px 20px;width:100%;max-width:420px;text-align:center;">
+    <div class="conocido-tit">¡Hola de nuevo!</div>
+    <div style="font-size:15px;font-weight:700;color:#fff;margin-bottom:4px" id="conocido-nombre"></div>
+    <div style="font-size:12px;color:rgba(255,255,255,.5);margin-bottom:20px">Ya eres miembro del Club VIP</div>
+
+    <div class="codigo-vip">
+      <div class="label">Tu código VIP</div>
+      <div class="codigo" id="conocido-codigo">VIP0000</div>
+    </div>
+
+    <div class="instruccion">
+      📢 <strong>Muestra este código al cajero</strong><br>
+      El sistema te aplicará tu descuento automáticamente.
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  Almacén Vania · Club VIP · Cerro Navia, Santiago<br>
+  Powered by VaniaPOS
+</div>
+
+<script>
+// ══════════════════════════════════════════════════
+// CONFIGURACION FIREBASE
+// Esta página se conecta a Firebase para guardar
+// el registro y notificar al POS en tiempo real
+// ══════════════════════════════════════════════════
+var FB_DB_URL = 'https://vaniapos-default-rtdb.firebaseio.com';
+
+var fbApp = null;
+var fbDB = null;
+var fbOK = false;
+
+// Cargar Firebase
+function cargarFirebase(){
+  var script1 = document.createElement('script');
+  script1.src = 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js';
+  script1.onload = function(){
+    var script2 = document.createElement('script');
+    script2.src = 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js';
+    script2.onload = function(){
+      conectarFirebase();
+    };
+    script2.onerror = function(){
+      // Sin internet -- modo offline
+      mostrarFormulario();
+    };
+    document.head.appendChild(script2);
+  };
+  script1.onerror = function(){
+    mostrarFormulario();
+  };
+  document.head.appendChild(script1);
+}
+
+function conectarFirebase(){
+  try{
+    // Intentar obtener config desde URL param o usar default
+    var params = new URLSearchParams(window.location.search);
+    var dbUrl = params.get('db') || FB_DB_URL;
+
+    var config = {
+      apiKey: 'AIzaSyDefault',
+      authDomain: 'vaniapos.firebaseapp.com',
+      databaseURL: dbUrl,
+      projectId: 'vaniapos',
+      appId: '1:000:web:000'
+    };
+
+    if(!firebase.apps.length){
+      fbApp = firebase.initializeApp(config);
+    } else {
+      fbApp = firebase.apps[0];
+    }
+    fbDB = firebase.database();
+    fbOK = true;
+  } catch(e){
+    fbOK = false;
+  }
+  mostrarFormulario();
+}
+
+function mostrarFormulario(){
+  document.getElementById('pantalla-cargando').style.display = 'none';
+  // Ver si viene con WhatsApp en URL (cliente ya registrado)
+  var params = new URLSearchParams(window.location.search);
+  var wspUrl = params.get('wsp');
+  if(wspUrl){
+    buscarClienteExistente(wspUrl);
+  } else {
+    document.getElementById('pantalla-registro').style.display = 'block';
+    setTimeout(function(){
+      document.getElementById('reg-nombre').focus();
+    }, 400);
+  }
+}
+
+function buscarClienteExistente(wsp){
+  if(!fbOK||!fbDB){
+    document.getElementById('pantalla-registro').style.display = 'block';
+    return;
+  }
+  fbDB.ref('clientesVIP').orderByChild('whatsapp').equalTo(wsp).once('value', function(snap){
+    var data = snap.val();
+    if(data){
+      var cliente = Object.values(data)[0];
+      mostrarConocido(cliente);
+    } else {
+      document.getElementById('pantalla-registro').style.display = 'block';
+    }
+  });
+}
+
+function registrar(){
+  var nom = document.getElementById('reg-nombre').value.trim();
+  var wsp = document.getElementById('reg-wsp').value.trim().replace(/[^0-9]/g,'');
+  var email = (document.getElementById('reg-email').value||'').trim();
+  var errEl = document.getElementById('reg-error');
+  var btn = document.getElementById('btn-registrar');
+
+  errEl.style.display = 'none';
+
+  if(!nom || nom.length < 2){
+    errEl.textContent = '⚠ Ingresa tu nombre completo';
+    errEl.style.display = 'block';
+    return;
+  }
+  if(!wsp || wsp.length < 8){
+    errEl.textContent = '⚠ Ingresa tu WhatsApp sin +56 (ej: 912345678)';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Registrando...';
+
+  // Verificar si ya existe en Firebase
+  if(fbOK && fbDB){
+    fbDB.ref('clientesVIP').orderByChild('whatsapp').equalTo(wsp).once('value', function(snap){
+      var data = snap.val();
+      if(data){
+        // Ya existe
+        var cliente = Object.values(data)[0];
+        mostrarConocido(cliente);
+        btn.disabled = false;
+        btn.textContent = '🎁 REGISTRARME Y OBTENER MI 10%';
+      } else {
+        // Nuevo cliente
+        crearCliente(nom, wsp, email);
+      }
+    }, function(err){
+      // Error Firebase -- guardar igual
+      crearCliente(nom, wsp, email);
+    });
+  } else {
+    // Sin Firebase -- guardar localmente (funciona si mismo dispositivo)
+    crearCliente(nom, wsp, email);
+  }
+}
+
+function crearCliente(nom, wsp, email){
+  var nid = Date.now();
+  var cod = 'VIP' + String(nid).slice(-4);
+  var cliente = {
+    id: nid,
+    nombre: nom,
+    whatsapp: wsp,
+    email: email,
+    fechaReg: new Date().toISOString(),
+    descuentoUsado: false,
+    compras: 0,
+    codigo: cod,
+    montoDescuento: 0,
+    esperandoDescuento: true,
+    pendienteAprobacion: true
+  };
+
+  // Guardar en Firebase
+  if(fbOK && fbDB){
+    fbDB.ref('clientesVIP/v' + nid).set(cliente);
+    // Notificar al POS
+    fbDB.ref('notificaciones/reg_' + nid).set({
+      tipo: 'nuevo_vip',
+      nombre: nom,
+      whatsapp: wsp,
+      codigo: cod,
+      ts: nid
+    });
+  }
+
+  mostrarExito(cliente);
+}
+
+function mostrarExito(cliente){
+  document.getElementById('pantalla-registro').style.display = 'none';
+  document.getElementById('pantalla-cargando').style.display = 'none';
+  document.getElementById('pantalla-exito').style.display = 'block';
+  document.getElementById('exito-codigo').textContent = cliente.codigo;
+  document.getElementById('exito-nombre-msg').textContent = '¡Bienvenido/a ' + cliente.nombre + '!';
+  window.scrollTo(0, 0);
+}
+
+function mostrarConocido(cliente){
+  document.getElementById('pantalla-registro').style.display = 'none';
+  document.getElementById('pantalla-cargando').style.display = 'none';
+  document.getElementById('pantalla-conocido').style.display = 'block';
+  document.getElementById('conocido-nombre').textContent = cliente.nombre;
+  document.getElementById('conocido-codigo').textContent = cliente.codigo;
+
+  // Notificar al POS que este cliente está aquí
+  if(fbOK && fbDB){
+    fbDB.ref('notificaciones/reg_' + Date.now()).set({
+      tipo: 'vip_presente',
+      nombre: cliente.nombre,
+      whatsapp: cliente.whatsapp,
+      codigo: cliente.codigo,
+      clienteId: cliente.id,
+      ts: Date.now()
+    });
+  }
+  window.scrollTo(0, 0);
+}
+
+// Iniciar
+cargarFirebase();
+</script>
+</body>
+</html>

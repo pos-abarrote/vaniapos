@@ -1,0 +1,25 @@
+{
+  "name": "Almacén Vania POS",
+  "short_name": "VaniaPOS",
+  "description": "Sistema POS para Almacén Vania, Cerro Navia",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0d12",
+  "theme_color": "#f5c518",
+  "orientation": "any",
+  "lang": "es-CL",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
